@@ -1,0 +1,390 @@
+/* ======================================================================
+   Currículo — André Vinicius de Souza
+   style.css — folha de estilos externa
+
+   Conceito visual: a página é tratada como uma "janela de editor de
+   código". O cabeçalho e o rodapé funcionam como as barras de
+   título/status (azul-marinho escuro), e cada seção recebe uma
+   etiqueta em fonte monoespaçada no estilo "// id-da-secao", como um
+   comentário de código — um aceno ao universo de quem programa.
+   ====================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap');
+
+/* ----------------------------------------------------------------------
+   1. Variáveis globais (cores, fontes, raio de borda)
+   ---------------------------------------------------------------------- */
+:root {
+    --cor-fundo: #f2f4f7;
+    --cor-superficie: #ffffff;
+    --cor-primaria: #0f2942;      /* azul-marinho — cabeçalho, rodapé, títulos */
+    --cor-destaque: #12a594;      /* verde-azulado vivo — fundos e bordas */
+    --cor-destaque-escuro: #0b7d70; /* verde-azulado escuro — texto/links */
+    --cor-texto: #263041;
+    --cor-texto-claro: #5b6472;
+    --cor-borda: #e1e6ec;
+
+    --fonte-titulo: 'Space Grotesk', 'Segoe UI', sans-serif;
+    --fonte-texto: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    --fonte-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, Menlo, monospace;
+
+    --raio: 10px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* ----------------------------------------------------------------------
+   2. Página (body)
+   ---------------------------------------------------------------------- */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte-texto);
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+/* ----------------------------------------------------------------------
+   3. Títulos — regra geral (refinada por contexto mais abaixo)
+   ---------------------------------------------------------------------- */
+h1, h2, h3 {
+    font-family: var(--fonte-titulo);
+    color: var(--cor-primaria);
+    line-height: 1.25;
+    margin-top: 0;
+}
+
+/* ----------------------------------------------------------------------
+   4. Cabeçalho
+   ---------------------------------------------------------------------- */
+header {
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+    text-align: center;
+    padding: 48px 20px 36px;
+}
+
+
+header h1 {
+    color: #ffffff;
+    font-size: 2.1rem;
+    letter-spacing: 0.3px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #c3d0dc;
+    margin: 0 0 16px;
+}
+
+/* Classe usada na "tagline" abaixo do nome (Passo 6 da atividade) */
+.destaque {
+    display: block;
+    width: fit-content;
+    margin: 4px auto 22px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--cor-primaria);
+    background-color: var(--cor-destaque);
+    padding: 6px 20px;
+    border-radius: 999px;
+}
+
+header img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--cor-destaque);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    margin: 0 0 22px;
+}
+
+header address {
+    font-style: normal;
+    font-size: 0.95rem;
+}
+
+header address a {
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+header address a:hover {
+    color: var(--cor-destaque);
+    border-color: var(--cor-destaque);
+}
+
+/* ----------------------------------------------------------------------
+   5. Navegação
+   ---------------------------------------------------------------------- */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--cor-superficie);
+    border-bottom: 1px solid var(--cor-borda);
+    padding: 10px 20px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(15, 41, 66, 0.06);
+}
+
+nav h2 {
+    font-family: var(--fonte-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--cor-texto-claro);
+    margin: 0 0 8px;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+nav li {
+    margin: 0;
+}
+
+nav a {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 6px;
+    color: var(--cor-primaria);
+    font-weight: 500;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav a:hover {
+    background-color: var(--cor-destaque);
+    color: var(--cor-primaria);
+}
+
+/* ----------------------------------------------------------------------
+   6. Links (regra geral)
+   ---------------------------------------------------------------------- */
+a {
+    color: var(--cor-destaque-escuro);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+a:focus-visible,
+nav a:focus-visible {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
+
+/* ----------------------------------------------------------------------
+   7. Linhas divisórias — a separação visual já vem dos cartões (section)
+   ---------------------------------------------------------------------- */
+hr {
+    border: none;
+    height: 0;
+    margin: 0;
+}
+
+/* ----------------------------------------------------------------------
+   8. Seções
+   ---------------------------------------------------------------------- */
+section {
+    position: relative;
+    background-color: var(--cor-superficie);
+    max-width: 880px;
+    margin: 24px auto;
+    padding: 40px 32px 32px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    box-shadow: 0 2px 10px rgba(15, 41, 66, 0.05);
+}
+
+/* Etiqueta em estilo "comentário de código", gerada a partir do
+   próprio id de cada seção (ex.: "// sobre", "// projetos") */
+section::before {
+    content: "// " attr(id);
+    display: block;
+    position: absolute;
+    top: 16px;
+    left: 32px;
+    font-family: var(--fonte-mono);
+    font-size: 0.72rem;
+    color: var(--cor-destaque-escuro);
+    letter-spacing: 0.3px;
+}
+
+/* ID usado para destacar a seção "Sobre" (Passo 6 da atividade) */
+#sobre {
+    border-left: 5px solid var(--cor-destaque);
+}
+
+section h2 {
+    display: inline-block;
+    font-size: 1.25rem;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    border-bottom: 3px solid var(--cor-destaque);
+}
+
+/* ----------------------------------------------------------------------
+   9. Parágrafos
+   ---------------------------------------------------------------------- */
+p {
+    margin: 0 0 12px;
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+/* ----------------------------------------------------------------------
+   10. Listas
+   ---------------------------------------------------------------------- */
+section ul,
+section ol {
+    padding-left: 22px;
+    margin: 0;
+}
+
+section li {
+    margin-bottom: 8px;
+}
+
+section li:last-child {
+    margin-bottom: 0;
+}
+
+/* Lista de definição (seção Projetos) */
+dl {
+    margin: 0;
+}
+
+dt {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    color: var(--cor-primaria);
+    margin-bottom: 4px;
+}
+
+dd {
+    margin: 0;
+    color: var(--cor-texto-claro);
+}
+
+/* ----------------------------------------------------------------------
+   11. Tabela
+   ---------------------------------------------------------------------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 4px;
+}
+
+th, td {
+    border: 1px solid var(--cor-borda);
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+th {
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f6f9fa;
+}
+
+tbody tr:hover {
+    background-color: #eaf7f5;
+}
+
+/* ----------------------------------------------------------------------
+   12. Rodapé
+   ---------------------------------------------------------------------- */
+footer {
+    text-align: center;
+    padding: 26px 20px;
+    background-color: var(--cor-primaria);
+    color: #a9b7c6;
+    margin-top: 40px;
+    font-size: 0.85rem;
+}
+
+footer small {
+    font-family: var(--fonte-mono);
+}
+
+footer small::before {
+    content: "> ";
+    color: var(--cor-destaque);
+}
+
+/* ----------------------------------------------------------------------
+   13. Preferências de acessibilidade
+   ---------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+
+/* ----------------------------------------------------------------------
+   14. Responsivo
+   ---------------------------------------------------------------------- */
+@media (max-width: 640px) {
+    header {
+        padding: 36px 16px 28px;
+    }
+
+    header h1 {
+        font-size: 1.6rem;
+    }
+
+    section {
+        padding: 34px 20px 24px;
+        margin: 16px;
+    }
+
+    section::before {
+        left: 20px;
+    }
+
+    nav ul {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    nav a {
+        white-space: nowrap;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
