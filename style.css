@@ -83,15 +83,14 @@ header p {
 
 /* Classe usada na "tagline" abaixo do nome (Passo 6 da atividade) */
 .destaque {
-    display: block;
-    width: fit-content;
-    margin: 4px auto 22px;
+    display: inline-block;
     font-size: 0.95rem;
     font-weight: 600;
     color: var(--cor-primaria);
     background-color: var(--cor-destaque);
     padding: 6px 20px;
     border-radius: 999px;
+    margin: 4px 0 22px;
 }
 
 header img {
@@ -205,6 +204,7 @@ hr {
    ---------------------------------------------------------------------- */
 section {
     position: relative;
+    scroll-margin-top: 90px;
     background-color: var(--cor-superficie);
     max-width: 880px;
     margin: 24px auto;
@@ -212,13 +212,9 @@ section {
     border: 1px solid var(--cor-borda);
     border-radius: var(--raio);
     box-shadow: 0 2px 10px rgba(15, 41, 66, 0.05);
+    
 }
 
-/* Etiqueta em estilo "comentário de código", gerada a partir do
-   próprio id de cada seção (ex.: "// sobre", "// projetos") */
-section::before {
-    display: none;
-}
 
 /* ID usado para destacar a seção "Sobre" (Passo 6 da atividade) */
 #sobre {
