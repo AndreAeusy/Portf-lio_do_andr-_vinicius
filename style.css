@@ -217,15 +217,7 @@ section {
 /* Etiqueta em estilo "comentário de código", gerada a partir do
    próprio id de cada seção (ex.: "// sobre", "// projetos") */
 section::before {
-    content: "// " attr(id);
-    display: block;
-    position: absolute;
-    top: 16px;
-    left: 32px;
-    font-family: var(--fonte-mono);
-    font-size: 0.72rem;
-    color: var(--cor-destaque-escuro);
-    letter-spacing: 0.3px;
+    display: none;
 }
 
 /* ID usado para destacar a seção "Sobre" (Passo 6 da atividade) */
